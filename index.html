@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekraft | Официальный сайт доната</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые стили и черно-красный градиентный фон */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #2b0303 0%, #0b0202 60%, #000000 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка (Header) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ff0000, #ff4d4d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .online-box {
+            background: rgba(255, 0, 0, 0.05);
+            border: 1px solid #ff0000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+        }
+
+        .online-box span {
+            color: #ff3333;
+        }
+
+        /* Главная секция покупки */
+        .main-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .main-section h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .main-section p {
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        /* Форма ввода никнейма */
+        .donate-form {
+            max-width: 500px;
+            margin: 0 auto 50px auto;
+            background: rgba(15, 5, 5, 0.6);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 0, 0, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #ff4d4d;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px;
+            background: #140505;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #990000, #ff0000);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(90deg, #ff0000, #ff4d4d);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Сетка карточек с привилегиями */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #1a0505, #0a0202);
+            border: 1px solid rgba(255, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #ff0000;
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.15);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #ff0000;
+            opacity: 0.7;
+        }
+
+        .card.premium::before {
+            background: linear-gradient(90deg, #ff0000, #ffcc00);
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .card-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ff3333;
+            margin-bottom: 20px;
+        }
+
+        .card-price span {
+            font-size: 16px;
+            color: #aaa;
+            font-weight: 400;
+        }
+
+        .card-features {
+            list-style: none;
+            text-align: left;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .card-features li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .card-features li::before {
+            content: '✔';
+            position: absolute;
+            left: 0;
+            color: #ff0000;
+        }
+
+        /* Подвал сайта (Footer) */
+        footer {
+            margin-top: 80px;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 0, 0, 0.1);
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <div class="logo">REKRAFT</div>
+            <div class="online-box">Онлайн: <span>342 / 1000</span></div>
+        </header>
+
+        <!-- Главный контент -->
+        <main class="main-section">
+            <h1>Магазин привилегий</h1>
+            <p>Выберите товар, введите свой ник и поддержите проект!</p>
+
+            <!-- Блок формы заказа -->
+            <div class="donate-form">
+                <form action="#" method="POST" id="payForm">
+                    <div class="input-group">
+                        <label for="nickname">Ваш никнейм на сервере</label>
+                        <input type="text" id="nickname" placeholder="Введите Ваш ник" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="product">Выберите товар</label>
+                        <select id="product" required>
+                            <option value="vip">VIP — 49 руб.</option>
+                            <option value="premium">PREMIUM — 149 руб.</option>
+                            <option value="creative">КРЕАТИВ — 299 руб.</option>
+                            <option value="admin">АДМИН — 599 руб.</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Перейти к оплате</button>
+                </form>
+            </div>
+
+            <!-- Витрина товаров -->
+            <h2>Все привилегии</h2>
+            <div class="cards-grid">
+                <!-- Карточка 1 -->
+                <div class="card" onclick="selectProduct('vip')">
+                    <div class="card-title">VIP</div>
+                    <div class="card-price">49 <span>руб.</span></div>
+                    <ul class="card-features">
+                        <li>Префикс [VIP] в чате</li>
+                        <li>Доступ к команде /fly</li>
+                        <li>Сохранение инвентаря</li>
+                        <li>2 региона по 100к блоков</li>
+                    </ul>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="card premium" onclick="selectProduct('premium')">
+                    <div class="card-title" style="color: #ffcc00;">PREMIUM</div>
+                    <div class="card-price">149 <span>руб.</span></div>
+                    <ul class="card-features">
+                        <li>Префикс [PREMIUM] в чате</li>
+                        <li>Все возможности VIP</li>
+                        <li>Доступ к команде /heal</li>
+                        <li>3 региона по 200к блоков</li>
+                    </ul>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="card" onclick="selectProduct('creative')">
+                    <div class="card-title">Креатив</div>
+                    <div class="card-price">299 <span>руб.</span></div>
+                    <ul class="card-features">
+                        <li>Доступ к режиму /gamemode 1</li>
+                        <li>Все возможности PREMIUM</li>
+                        <li>Доступ к /clear и /feed</li>
+                        <li>Собственный виртуальный домик</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <!-- Подвал -->
+        <footer>
+            <p>&copy; 2026 Rekraft Server. Все права защищены.</p>
+            <p style="margin-top: 5px; font-size: 12px;">Minecraft является торговой маркой Mojang Synergies AB. Этот сайт никак не связан с Mojang.</p>
